@@ -1,0 +1,16 @@
+# Build output
+target/
+*.class
+
+# Local H2 databases
+*.mv.db
+*.trace.db
+
+# Logs
+*.log
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
