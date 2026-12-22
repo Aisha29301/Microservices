@@ -65,11 +65,13 @@ curl -X POST http://localhost:8989/order/bookOrder \
 ```json
 {
   "order": { "id": 201, "name": "Keyboard", "qty": 2, "price": 1500.0 },
-  "amount": 1500.0,
+  "amount": 3000.0,
   "transactionId": "ffc253db-d762-46ed-9327-6110968939a3",
   "message": "payment processing successful and order placed"
 }
 ```
+
+`price` is the unit price, so the amount charged is `price` × `qty`.
 
 The payment result is random, so some orders return `there is a failure in payment api, order added to cart` instead.
 
@@ -77,6 +79,18 @@ Look up the payment for an order:
 
 ```bash
 curl http://localhost:8989/payment/201
+```
+
+An order with no payment returns `404 Not Found`.
+
+## Run the tests
+
+```bash
+mvn -f Microservices/order-service/pom.xml test
+```
+
+```bash
+mvn -f Microservices/payment-service/pom.xml test
 ```
 
 ## Design notes
@@ -88,6 +102,5 @@ curl http://localhost:8989/payment/201
 
 - Payments are simulated; no real payment provider is connected.
 - Data is in memory and is lost on restart.
-- The amount charged is `price`; it is not multiplied by `qty`.
 - The gateway has fallback endpoints, but the circuit breaker configuration is commented out, so they are not used yet.
-- Tests only check that each service starts.
+- Tests cover the order total and the payment lookup; the other services only have startup tests.

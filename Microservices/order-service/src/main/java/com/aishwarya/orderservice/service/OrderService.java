@@ -23,7 +23,7 @@ public class OrderService {
         Order order = request.getOrder();
         Payment payment = request.getPayment();
         payment.setOrderId(order.getId());
-        payment.setAmount(order.getPrice());
+        payment.setAmount(order.getPrice() * order.getQty());
         //rest call to payment
         Payment paymentResponse = restTemplate.postForObject("http://PAYMENT-SERVICE/payment/doPayment", payment, Payment.class);
         response = paymentResponse.getPaymentStatus().equals("success")?"payment processing successful and order placed":"there is a failure in payment api, order added to cart";
